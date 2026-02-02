@@ -1,0 +1,67 @@
+Resumen
+El sitio ya cubre muchos básicos (title, description, Open Graph y JSON-LD). Para subir un nivel en SEO orgánico, estos son los cambios más rentables y por qué.
+
+Cambios prioritarios (alto impacto)
+1. Crear `robots.txt` y `sitemap.xml` en la raíz.
+   - Motivo: facilita el rastreo e indexación.
+   - Acciones:
+     - `robots.txt` con:
+       - User-agent: *
+       - Allow: /
+       - Sitemap: https://martia-es.github.io/sitemap.xml
+     - `sitemap.xml` con URLs canónicas de:
+       - `https://martia-es.github.io/`
+       - `https://martia-es.github.io/blog/herramienta.html`
+       - Futuras páginas de herramientas (ver punto 2).
+
+2. Convertir `blog/herramienta.html` en páginas estáticas por herramienta.
+   - Motivo: ahora el contenido y los metadatos se sustituyen vía JS según `?tool=...`. Algunos buscadores no renderizan JS completo y se pierde SEO (title/description/OG).
+   - Acciones:
+     - Crear HTMLs estáticos por herramienta, por ejemplo:
+       - `blog/warp.html`, `blog/claude.html`, `blog/perplexity.html`, `blog/cursor.html`, `blog/chatgpt-atlas.html`.
+     - En cada página, definir `title`, `meta description`, OG/Twitter y JSON-LD de Article.
+     - Actualizar los links de `index.html` y del propio blog para apuntar a las nuevas rutas.
+     - Mantener `blog/herramienta.html` solo como fallback o redirigir (si se quiere conservar la URL).
+
+3. Añadir metadatos OG/Twitter y JSON-LD en las páginas de blog.
+   - Motivo: mejora el CTR en redes y refuerza semántica para Google.
+   - Acciones en cada página de herramienta:
+     - OG/Twitter (title, description, image, url).
+     - JSON-LD tipo `Article` con `headline`, `author`, `datePublished` (si aplica) y `image`.
+
+4. Mejorar señales de rendimiento (Core Web Vitals) en la home.
+   - Motivo: Google usa CWV como factor secundario.
+   - Acciones en `index.html`:
+     - `loading="lazy"` en los `iframe` de YouTube.
+     - `fetchpriority="high"` para la imagen hero principal.
+     - `decoding="async"` en imágenes no críticas.
+
+Cambios recomendados (impacto medio)
+5. Añadir `hreflang` en el `head` de `index.html`.
+   - Motivo: declara idioma y evita interpretaciones ambiguas.
+   - Ejemplo:
+     - `link rel="alternate" hreflang="es-ES" href="https://martia-es.github.io/"`
+     - `link rel="alternate" hreflang="x-default" href="https://martia-es.github.io/"`
+
+6. Completar JSON-LD con `WebPage` y `mainEntity`.
+   - Motivo: refuerza el significado de la home como página principal.
+   - Acción: añadir un objeto `WebPage` con `primaryImageOfPage`, `inLanguage`, `mainEntity` apuntando a `#person` o `#service`.
+
+7. Autoalojar iconos SVG externos críticos.
+   - Motivo: reduce dependencias y posibles bloqueos de rastreo (además de rendimiento).
+   - Acción: mover SVGs de `simple-icons` a `assets/` y actualizar rutas.
+
+Cambios opcionales (si hay tiempo)
+8. Añadir breadcrumbs en blog.
+   - Motivo: mejora UX y puede generar rich snippets.
+   - Acción: JSON-LD `BreadcrumbList` en páginas de herramientas.
+
+9. Añadir `meta name="description"` y OG a cualquier página nueva.
+   - Motivo: consistencia SEO en todas las URLs indexables.
+
+Notas específicas de archivos
+- `index.html`: aplicar cambios 4, 5 y 6; revisar imágenes y iframes.
+- `blog/herramienta.html`: migrar a páginas estáticas (punto 2) o asegurar prerender si se mantiene dinámica.
+- Raíz del proyecto: crear `robots.txt` y `sitemap.xml`.
+
+Si quieres, puedo implementar estos cambios (robots/sitemap, páginas estáticas por herramienta y mejoras de performance) y dejar todo listo para subir.
