@@ -1,4 +1,4 @@
-import { bindSmoothLinks, smoothScrollTo } from '../utils/Scroll.js';
+import { bindSmoothLinks } from '../utils/Scroll.js';
 
 export class Navbar {
     init() {
@@ -10,7 +10,7 @@ export class Navbar {
         this.updateHeaderState();
         window.addEventListener('scroll', () => this.updateHeaderState(), { passive: true });
 
-        if (this.desktopNav && this.mobileNav && this.menuToggle) {
+        if (this.desktopNav && this.mobileNav) {
             this.setupMobileNav();
         }
     }
@@ -31,33 +31,15 @@ export class Navbar {
         this.mobileNav.append(navClone);
         bindSmoothLinks(navClone);
 
-        const closeMobileNav = () => {
-            this.menuToggle.setAttribute('aria-expanded', 'false');
-            this.mobileNav.classList.remove('is-active');
-            this.mobileNav.setAttribute('hidden', '');
-        };
+        // Mobile nav is now always horizontal/visible (no dropdown).
+        this.mobileNav.classList.add('is-active');
+        this.mobileNav.removeAttribute('hidden');
 
-        this.menuToggle.addEventListener('click', () => {
-            const isExpanded = this.menuToggle.setAttribute('aria-expanded') === 'true'; // Bug in original? it was getAttribute
-            // Original: const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
-            const currentExpanded = this.menuToggle.getAttribute('aria-expanded') === 'true';
-            const nextState = !currentExpanded;
-            this.menuToggle.setAttribute('aria-expanded', String(nextState));
-            if (nextState) {
-                this.mobileNav.classList.add('is-active');
-                this.mobileNav.removeAttribute('hidden');
-            } else {
-                closeMobileNav();
-            }
-        });
-
-        this.mobileNav.addEventListener('click', (event) => {
-            const target = event.target instanceof HTMLElement ? event.target.closest('a[href^="#"]') : null;
-            if (!target) return;
-            event.preventDefault();
-            smoothScrollTo(target.getAttribute('href'));
-            closeMobileNav();
-        });
+        if (this.menuToggle) {
+            this.menuToggle.setAttribute('aria-expanded', 'true');
+            this.menuToggle.setAttribute('hidden', '');
+            this.menuToggle.setAttribute('aria-hidden', 'true');
+        }
     }
 
     getNavEntries() {
