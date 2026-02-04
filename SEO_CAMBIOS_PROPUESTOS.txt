@@ -1,0 +1,150 @@
+Mejoras de SEO propuestas (proyecto landing)
+===========================================
+
+Objetivo
+--------
+Subir el rendimiento orgánico y el CTR (Google + redes) sin romper el hosting estático (GitHub Pages) y manteniendo el proyecto simple.
+
+Estado actual (bien resuelto)
+-----------------------------
+- `index.html` ya incluye: `title`, `meta description`, Open Graph, Twitter Cards y JSON-LD (Person/WebSite/ProfessionalService).
+- `lang="es"` está definido.
+
+Cambios prioritarios (alto impacto)
+-----------------------------------
+
+1) Unificar dominio canónico (muy importante)
+---------------------------------------------
+Contexto: existe `CNAME` con `martia.es`, pero en `index.html` se usa `https://martia-es.github.io/` en `canonical`, `og:url` y assets OG/Twitter.
+
+Qué cambiar:
+- En `index.html`:
+  - Cambiar `link rel="canonical"` a `https://martia.es/`.
+  - Cambiar `meta property="og:url"` a `https://martia.es/`.
+  - Cambiar `meta property="og:image"` y `twitter:image` para que apunten a `https://martia.es/assets/...` (mismo recurso, dominio canónico).
+  - Revisar el JSON-LD: ids/urls deberían apuntar a `https://martia.es/...` para consistencia.
+
+Por qué:
+- Evita señales de duplicado entre `martia.es` y `martia-es.github.io`.
+- Consolida autoridad (enlaces, señales sociales y rastreo) en un único dominio.
+
+2) Añadir `robots.txt` y `sitemap.xml` en la raíz
+-------------------------------------------------
+Qué crear:
+- `robots.txt`:
+  - Permitir rastreo y declarar sitemap.
+  - Ejemplo (ajustar si se quiere bloquear algo):
+    - User-agent: *
+    - Allow: /
+    - Sitemap: https://martia.es/sitemap.xml
+- `sitemap.xml`:
+  - Incluir al menos:
+    - `https://martia.es/`
+    - `https://martia.es/blog/herramienta.html` (o sus sustitutas estáticas; ver punto 3)
+
+Por qué:
+- Acelera descubrimiento de URLs y reduce “páginas huérfanas”.
+- Útil en sites pequeños donde la navegación se genera con JS o hay pocas páginas.
+
+3) Convertir `blog/herramienta.html?tool=...` a URLs estáticas por herramienta
+------------------------------------------------------------------------------
+Problema: el contenido + metadatos cambian por JavaScript en función de un query param. Esto suele degradar SEO por:
+- indexación inconsistente de contenido “parametrizado”
+- metadatos (title/description/OG) que no existen en HTML inicial para cada variante
+- URLs menos “linkables” y más difíciles de tratar como páginas independientes
+
+Propuesta:
+- Crear una página HTML por herramienta, por ejemplo:
+  - `blog/warp.html`
+  - `blog/claude.html`
+  - `blog/perplexity.html`
+  - `blog/cursor.html`
+  - `blog/chatgpt-atlas.html`
+- Cada página debe incluir, en su `<head>`:
+  - `title` único
+  - `meta name="description"` específico
+  - `link rel="canonical"` a su URL final en `martia.es`
+  - Open Graph + Twitter con `og:type=article` y `og:url` correcto
+  - JSON-LD `Article` (o `BlogPosting`) + `BreadcrumbList`
+- Actualizar los enlaces en `index.html` para apuntar a esas URLs estáticas (no al query param).
+- Mantener `blog/herramienta.html` como:
+  - fallback (con enlaces a las nuevas páginas), o
+  - redirección (si se controla redirecciones a nivel de hosting).
+
+4) Completar metadatos SEO en las páginas de blog
+-------------------------------------------------
+Qué cambiar en cada página de blog (incluida la actual `blog/herramienta.html` si se mantiene):
+- Añadir:
+  - `meta name="robots"` (siempre que se quiera indexar)
+  - Open Graph (title/description/url/image) y Twitter Card
+  - `link rel="canonical"`
+  - `meta property="og:locale"` (es_ES) y `meta property="og:site_name"`
+- Añadir JSON-LD:
+  - `Article`/`BlogPosting` con `headline`, `description`, `author`, `image`, `mainEntityOfPage`
+  - `datePublished`/`dateModified` si existen fechas reales (si no, mejor no inventarlas)
+
+Cambios recomendados (impacto medio)
+------------------------------------
+
+5) Reforzar la home con JSON-LD de `WebPage`
+--------------------------------------------
+En `index.html`, además de `WebSite`:
+- Añadir `WebPage` con `@id` propio, `inLanguage`, `primaryImageOfPage` y `mainEntity` apuntando a `#person` o `#service`.
+
+6) Señales de rendimiento (Core Web Vitals) sin bundler
+-------------------------------------------------------
+En `index.html`:
+- En imágenes:
+  - Añadir `width`/`height` para evitar CLS.
+  - Usar `loading="lazy"` + `decoding="async"` en imágenes no críticas.
+  - Para la imagen “hero” principal: `fetchpriority="high"` y/o `loading="eager"` (solo en esa).
+- En iframes (si hay YouTube/embeds):
+  - `loading="lazy"` y `title` descriptivo.
+
+7) Accesibilidad y semántica (impacta SEO indirectamente)
+--------------------------------------------------------
+- Revisar jerarquía de headings:
+  - Un único `<h1>` por página (especialmente en blog).
+  - Usar `<h2>/<h3>` para subsecciones sin saltos raros.
+- Revisar textos de enlace:
+  - Evitar “haz click aquí”; usar textos informativos (mejor para SEO y accesibilidad).
+- Para iconos decorativos:
+  - Está bien `alt=""`, pero asegurar que el nombre de la herramienta quede como texto (ya ocurre con `<span class="ia-dock__name">`).
+
+8) Control de recursos externos críticos
+----------------------------------------
+En `index.html` ahora se cargan iconos desde CDNs.
+- Opción recomendada: copiar SVG/PNG a `assets/` y referenciarlos localmente.
+  - Mejora consistencia de rastreo y reduce dependencias.
+
+Cambios opcionales (si hay tiempo)
+----------------------------------
+
+9) Hreflang (solo si habrá más idiomas)
+---------------------------------------
+Si el sitio se publica en más de un idioma:
+- En cada página, añadir `link rel="alternate" hreflang="..."` para cada variante + `x-default`.
+Si el sitio es solo ES, no es imprescindible.
+
+10) Estrategia de enlazado interno para el blog
+-----------------------------------------------
+- En la home, añadir un bloque “Guías”/“Blog” con enlaces HTML directos a las páginas estáticas por herramienta.
+- En cada post, enlazar 2–4 posts relacionados (con anchor text descriptivo).
+
+Checklist rápido por archivo
+----------------------------
+- `CNAME`: ya declara `martia.es` (ok).
+- `index.html`:
+  - Migrar canónicos/OG/JSON-LD a `https://martia.es`
+  - Performance (dimensiones, lazy load, fetchpriority)
+  - Enlaces a blog estático (sin query params)
+- `blog/herramienta.html`:
+  - Convertir a páginas estáticas (recomendado) o completar metadatos si se mantiene dinámico
+- Raíz del proyecto:
+  - Crear `robots.txt` y `sitemap.xml`
+
+Notas de despliegue (GitHub Pages)
+----------------------------------
+- Asegurar que `martia.es` redirige 301 a la versión preferida (www vs non-www) y a HTTPS.
+- Verificar en Search Console que el dominio canónico es `martia.es` y que el sitemap se envía desde ahí.
+
