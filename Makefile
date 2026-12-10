@@ -1,2 +1,7 @@
+PORT ?= 3000
+
+.PHONY: run
+
 run:
-	python3 -m http.server 3000
+	@echo "Web en http://localhost:$(PORT)"
+	python3 -m http.server $(PORT)

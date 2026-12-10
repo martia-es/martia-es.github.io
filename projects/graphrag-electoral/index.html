@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GraphRAG Electoral — From a manifesto to its evidence · Marta Fernández</title>
+<meta name="description" content="A technical case study in extracting, comparing and verifying policy proposals across Spanish election manifestos.">
+<link rel="canonical" href="https://martia.es/projects/graphrag-electoral/">
+<link rel="icon" href="../../assets/favicon.svg"><link rel="stylesheet" href="../../portfolio.css"><link rel="stylesheet" href="../case.css">
+</head>
+<body>
+<a class="skip" href="#evidence">Skip to the worked example</a>
+<header><a class="brand" href="../../index.html">martia<span>.</span>es</a><nav aria-label="Project navigation"><a href="../../index.html#graphrag">← Portfolio</a><a href="https://github.com/martia-es/graphrag-electoral-spain">GitHub ↗</a></nav></header>
+<main>
+<section class="mast">
+<div><p class="label">Open source / Knowledge graphs</p><h1>GraphRAG<br>Electoral<span>.</span></h1>
+<p class="lead">Can a reader trace a policy comparison all the way back to the words in a manifesto?</p>
+<p>The project turns Spanish election PDFs into a graph of parties, proposals and topics. Each extracted pledge carries a link to the passage that supports it, so a reader can inspect the evidence behind the summary.</p></div>
+<div class="project-art graph-art case-graph-art" role="img" aria-label="One housing proposal links back to a main passage and its preceding context"><div class="node topic">Housing proposal</div><div class="branches"><div><b>Main passage</b><i>↓</i><span>30% threshold</span></div><div><b>Previous passage</b><i>↓</i><span>Policy context</span></div></div></div>
+</section>
+<nav class="contents" aria-label="Case study sections"><a href="#evidence">Source evidence ↓</a><a href="#model">Graph design ↓</a><a href="#evaluation">Evaluation ↓</a><a href="#reader">Reader interface ↓</a></nav>
+<section id="evidence" class="chapter"><div><p class="label">A worked example</p><h2>A sentence crosses a boundary.</h2></div><div>
+<p class="opening">One published record from the Podemos manifesto describes a proposed electricity benefit intended to keep combined housing and utility costs within 30% of household income. The figure and the words that qualify it sit in adjacent passages.</p>
+<div class="stores"><div><h3>Passage 80</h3><p lang="es">“El bono se diseñará para que, en ningún caso, el gasto en vivienda más el gasto en suministros”</p></div><div><h3>Passage 81</h3><p lang="es">“el gasto en vivienda más el gasto en suministros supere el 30% de los ingresos de la unidad familiar.”</p></div></div>
+<p>Read passage 81 alone and the negation disappears. Read both and the upper bound makes sense. The exported record stores each quotation alongside its own passage ID. The repeated words are the overlap between chunks.</p>
+<p class="refs"><a href="https://github.com/martia-es/graphrag-electoral-spain/blob/f8e46eb406108a1dc42e961229b2ed2234bfccb3/web/data/propuestas/08.json">Exported evidence record · prop_24053cb5c3c6ce98a0cf54da</a> · <a href="https://github.com/martia-es/graphrag-electoral-spain/blob/f8e46eb406108a1dc42e961229b2ed2234bfccb3/docs/programa-electoral-paz-casa-y-trabajo.pdf">Original manifesto (Spanish PDF)</a></p></div></section>
+<section id="model" class="chapter tint"><div><p class="label">System design</p><h2>Two ways through the same material.</h2></div><div>
+<p class="opening">A reader looking for related wording needs semantic retrieval. A reader asking who proposed a measure and where it appears needs explicit relationships. Memgraph holds both representations.</p>
+<ol class="flow">
+<li><strong>Preserve the document sequence</strong><p>Docling converts the PDF. LangChain splits by Markdown headings and then into chunks targeting 500 characters with 50 characters of overlap. Local BGE-M3 embeddings represent each chunk with 1,024 dimensions. Document links and ordered neighbors preserve its place in the manifesto.</p></li>
+<li><strong>Extract a claim with its evidence</strong><p>Claude returns structured records using a Pydantic schema. A commitment can become a proposal linked to its party, topic and cited passage. A diagnosis, aspiration or description of past action is classified separately. Optional details such as a deadline or amount can remain empty.</p></li>
+<li><strong>Check quotations against the right passage</strong><p>The extractor accepts whitespace differences when checking a quote. Neighboring context must belong to the same party and document and have the expected position. If a quotation straddles a boundary, the code can split an unambiguous match and verify both pieces against their respective sources.</p></li></ol>
+<p class="refs"><a href="https://github.com/martia-es/graphrag-electoral-spain/blob/f8e46eb406108a1dc42e961229b2ed2234bfccb3/src/main.py">PDF ingestion and embeddings</a> · <a href="https://github.com/martia-es/graphrag-electoral-spain/blob/f8e46eb406108a1dc42e961229b2ed2234bfccb3/src/extract_knowledge.py">Context and quote checks</a> · <a href="https://github.com/martia-es/graphrag-electoral-spain/blob/f8e46eb406108a1dc42e961229b2ed2234bfccb3/docs/modelo-grafo.md">Graph model</a></p></div></section>
+<section id="evaluation" class="chapter"><div><p class="label">Evaluation</p><h2>Can an exact quote support a wrong summary?</h2></div><div>
+<p class="opening">Yes. A two-stage pilot first enumerated claims and then structured each claim under its original identifier. Six deliberately difficult passages produced 16 records whose quotations passed literal verification. Reviewing their meaning exposed a different set of errors.</p>
+<table><caption>Findings from the targeted pilot</caption><thead><tr><th>Passage</th><th>What the review found</th></tr></thead><tbody><tr><th>Open science</th><td>Three expected issues were recovered, but the explanation added an unsupported interpretation about accessibility.</td></tr><tr><th>Procurement</th><td>Two measures were recovered, but a repeated identifier made the output incomplete.</td></tr><tr><th>Housing pressure zones</th><td>Both expected measures were recovered, with a verified quotation from the following passage.</td></tr></tbody></table>
+<p>The project kept the two-stage workflow experimental. Six selected cases can uncover failure modes; they cannot establish corpus-wide accuracy. Missing measures and incorrect attribution still require independent review.</p>
+<p class="refs"><a href="https://github.com/martia-es/graphrag-electoral-spain/blob/f8e46eb406108a1dc42e961229b2ed2234bfccb3/docs/evaluacion-dos-pasos-2026-11-27.md">Pilot results and decision</a> · <a href="https://github.com/martia-es/graphrag-electoral-spain/blob/f8e46eb406108a1dc42e961229b2ed2234bfccb3/tests/test_extraccion_dos_pasos.py">Two-stage regression tests</a></p></div></section>
+<section id="reader" class="chapter tint"><div><p class="label">Publication &amp; retrieval</p><h2>From a shared topic to a checkable claim.</h2></div><div>
+<p class="opening">In the web interface, a reader can choose a topic, explore parties’ proposals and open a single record to inspect its evidence. Sharing a topic makes two measures worth comparing. It tells the reader little about whether their instruments or conditions agree.</p>
+<p>The offline pipeline exports a graph index and proposal details as static JSON. The browser fetches the index for navigation, then maps a selected proposal ID to one of 256 detail files. Opening a record loads that file on demand and highlights a matching quote in the source passage. Readers can use the published interface without a model key or a running graph database.</p>
+<p>Cross-party similarities and oppositions are candidate interpretations. The relationship analysis examines a bounded set of pairs; a missing edge or pledge cannot establish that the programmes have nothing in common.</p>
+<p class="refs"><a href="https://github.com/martia-es/graphrag-electoral-spain/blob/f8e46eb406108a1dc42e961229b2ed2234bfccb3/scripts/exportar_sitio_estatico.py">Graph export</a> · <a href="https://github.com/martia-es/graphrag-electoral-spain/blob/f8e46eb406108a1dc42e961229b2ed2234bfccb3/web/app.js">Navigation and detail loading</a> · <a href="https://github.com/martia-es/graphrag-electoral-spain/blob/f8e46eb406108a1dc42e961229b2ed2234bfccb3/docs/modelo-grafo.md">Limits of comparison</a></p></div></section>
+</main><footer><a class="brand" href="../../index.html#projects">← Projects</a><a href="https://github.com/martia-es/graphrag-electoral-spain/tree/f8e46eb406108a1dc42e961229b2ed2234bfccb3">Source revision · f8e46eb ↗</a></footer>
+</body></html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mason — Publishing an API contract · Marta Fernández</title>
+<meta name="description" content="How Mason checks OpenAPI changes, binds CI evidence to a contract revision, and gives consumers a searchable API catalog.">
+<link rel="canonical" href="https://martia.es/projects/mason/">
+<link rel="icon" href="../../assets/favicon.svg"><link rel="stylesheet" href="../../portfolio.css"><link rel="stylesheet" href="../case.css">
+</head>
+<body>
+<a class="skip" href="#change">Skip to the contract change</a>
+<header><a class="brand" href="../../index.html">martia<span>.</span>es</a><nav aria-label="Project navigation"><a href="../../index.html#mason">← Portfolio</a><a href="https://github.com/martia-es/mason">GitHub ↗</a></nav></header>
+<main>
+<section class="mast">
+<div><p class="label">Open source / API governance</p><h1>Mason<span>.</span></h1>
+<p class="lead">What happens to a passing test result when someone edits the API it tested?</p>
+<p>Mason gives API owners a workspace for changing OpenAPI contracts and consumers a catalog of released versions. The connection between those two views is a publication decision backed by evidence for one exact contract.</p></div>
+<div class="project-art mason-art case-mason-art"><img src="../../assets/mason-mascot.png" alt=""><div class="contract-stack"><small>OpenAPI 3.1</small><strong>Contract draft</strong><span>↓ Compatibility check</span><span>↓ CI evidence</span><b>Published version</b></div></div>
+</section>
+<nav class="contents" aria-label="Case study sections"><a href="#change">Contract change ↓</a><a href="#publish">Publication ↓</a><a href="#architecture">Architecture ↓</a><a href="#consumer">Consumer portal ↓</a></nav>
+<section class="chapter" id="change"><div><p class="label">A worked example</p><h2>One rename can change two promises.</h2></div>
+<div><p class="opening">A payments team changes a path from <code>/payments</code> to <code>/transfers</code>. The new path offers an operation. Removing the old one affects every consumer that still calls it.</p>
+<div class="stores"><div><h3>Already published?</h3><p>Mason compares a candidate with its highest lower published or deprecated semantic version. Removing an operation is breaking. For a stable 1.x API, that removal requires a new major version.</p></div>
+<div><h3>Still a draft?</h3><p>The owner can edit the unpublished version in place. The save includes the hash the editor originally loaded. A stale save receives a conflict, preserving the other editor’s change.</p></div></div>
+<p>The comparison distinguishes breaking changes from warnings that need judgment. Changes to alternative schemas such as <code>oneOf</code> prompt review. External schema references remain a boundary of the comparison.</p>
+<p class="refs"><a href="https://github.com/martia-es/mason/blob/1452011ab25a9712fb0f8ef5d11b9179f0b9cecf/docs/compatibility.md">Compatibility policy</a> · <a href="https://github.com/martia-es/mason/blob/1452011ab25a9712fb0f8ef5d11b9179f0b9cecf/services/catalog/src/catalog/domain/services/compat.py">Semantic comparison</a> · <a href="https://github.com/martia-es/mason/blob/1452011ab25a9712fb0f8ef5d11b9179f0b9cecf/services/catalog/tests/integration/test_edit_unpublished_version.py">Payments rename and concurrent-edit tests</a></p></div></section>
+<section class="chapter tint" id="publish"><div><p class="label">Publication rules</p><h2>Which contract did CI actually test?</h2></div><div>
+<p class="opening">In the payments integration test, the original contract already has a passing result. Editing the path changes its SHA-256 digest and clears that evidence. An immediate attempt to publish receives HTTP 409.</p>
+<ol class="flow">
+<li><strong>Run the owner’s suite</strong><p>The owning team’s CI tests the candidate implementation. Its report must list the exact set of HTTP operations in the contract. Every owner test and each selected consumer replay must pass.</p></li>
+<li><strong>Match the evidence</strong><p>The report includes the candidate’s contract hash. A green run for the previous definition cannot authorize the edited one. A team with no approved consumer cases can report zero consumer replays.</p></li>
+<li><strong>Freeze the release</strong><p>With fresh passing evidence, the version can move to published. Its contract becomes immutable. Publishing records an approved interface. Deploying the service that implements it remains a separate operation.</p></li>
+</ol>
+<p class="refs"><a href="https://github.com/martia-es/mason/blob/1452011ab25a9712fb0f8ef5d11b9179f0b9cecf/docs/ci-api-tests.md">CI attestation format</a> · <a href="https://github.com/martia-es/mason/blob/1452011ab25a9712fb0f8ef5d11b9179f0b9cecf/services/catalog/tests/integration/test_edit_unpublished_version.py">Publication regression test</a></p></div></section>
+<section class="chapter" id="architecture"><div><p class="label">System design</p><h2>One set of rules for two ways to edit.</h2></div><div>
+<p class="opening">The React and TypeScript portal talks to a FastAPI catalog backed by PostgreSQL. Within the service, HTTP handlers, application use cases, domain rules and persistence adapters have distinct responsibilities.</p>
+<p>Alongside editing an imported, unpublished version, an owner can work in a separate contract draft. When that draft is ready, the publication use case first checks the evidence against its contents. It then invokes the same OpenAPI import logic that handles a direct import. Both paths apply validation, lint and semantic-version rules.</p>
+<p>The use case records the test evidence, transitions the version and removes the working draft. For writes that update API and version records together, a SQL unit of work gives the two repositories one SQLAlchemy session and an explicit commit.</p>
+<p class="refs"><a href="https://github.com/martia-es/mason/blob/1452011ab25a9712fb0f8ef5d11b9179f0b9cecf/services/catalog/src/catalog/application/use_cases/drafts.py">Draft analysis and publication</a> · <a href="https://github.com/martia-es/mason/blob/1452011ab25a9712fb0f8ef5d11b9179f0b9cecf/services/catalog/src/catalog/adapters/outbound/persistence/sql_unit_of_work.py">SQL transaction boundary</a></p></div></section>
+<section class="chapter tint" id="consumer"><div><p class="label">Consumer experience</p><h2>Find an operation. Try it in context.</h2></div><div>
+<p class="opening">A consumer can search for an individual endpoint, read documentation generated from the contract and try a request against a configured environment.</p>
+<p>In Mason’s payments test, after both the version and API are published, operation search returns the edited <code>/transfers</code> path. That check follows the change all the way from the editor to what another team can discover.</p>
+<p>For a test call, the portal sends the operation template, parameters and environment name to the catalog’s proxy. The proxy uses the configured base URL, resolves credential references on the server and records an audit event. The consumer sees the response, duration and a request summary with secrets masked.</p>
+<h3>What still needs validation?</h3><p>The repository identifies an end-to-end trial with an adopting team as a next step. Its guided design and workflow features need further product validation. The evidence here covers the catalog and contract-release workflow.</p>
+<p class="refs"><a href="https://github.com/martia-es/mason/blob/1452011ab25a9712fb0f8ef5d11b9179f0b9cecf/docs/proxy.md">Test console design</a> · <a href="https://github.com/martia-es/mason/blob/1452011ab25a9712fb0f8ef5d11b9179f0b9cecf/README.md">Project status and adoption questions</a></p></div></section>
+</main><footer><a class="brand" href="../../index.html#projects">← Projects</a><a href="https://github.com/martia-es/mason/tree/1452011ab25a9712fb0f8ef5d11b9179f0b9cecf">Source revision · 1452011 ↗</a></footer>
+</body></html>

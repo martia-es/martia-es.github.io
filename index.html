@@ -1,713 +1,253 @@
-<!DOCTYPE html>
-<html lang="es">
+<!doctype html>
+<html lang="en" data-type="software">
 
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
-  <title>Marta • Inteligencia accionable en IA | IA sin hype</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marta Fernández</title>
   <meta name="description"
-    content="Marta Fernández García: AI Engineer que traduce el ruido en decisiones estratégicas. Formación personalizada, consultoría y contenido honesto sobre inteligencia artificial." />
-
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-1LH6MHGLPG"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-
-    gtag('config', 'G-1LH6MHGLPG');
-  </script>
-
-  <!-- SEO Meta Tags -->
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-  <meta name="googlebot" content="index, follow" />
-  <link rel="canonical" href="https://martia-es.github.io/" />
-
-  <!-- Language and Geographic -->
-  <meta name="language" content="Spanish" />
-  <meta name="geo.region" content="ES" />
-  <meta name="geo.placename" content="Spain" />
-
-  <!-- Author and Publisher -->
-  <meta name="author" content="Marta Fernández García" />
-  <meta name="publisher" content="Marta Radar IA" />
-
-  <!-- Keywords (opcional, menos importante hoy) -->
-  <meta name="keywords"
-    content="inteligencia artificial, consultoría IA, formación IA, IA sin hype, Marta Fernández García, IA estratégica, agentes IA, OpenAI, Claude" />
-
-  <!-- Open Graph Meta Tags -->
-  <meta property="og:locale" content="es_ES" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Marta • Inteligencia accionable en IA | IA sin hype" />
-  <meta property="og:description"
-    content="Traduzco ruido sobre inteligencia artificial en decisiones estratégicas con datos, preguntas difíciles y narrativa honesta. Formación y consultoría especializada." />
-  <meta property="og:url" content="https://martia-es.github.io/" />
-  <meta property="og:site_name" content="Marta Radar IA" />
-  <meta property="og:image" content="https://martia-es.github.io/assets/marta-headshot-2.png" />
-  <meta property="og:image:width" content="800" />
-  <meta property="og:image:height" content="800" />
-  <meta property="og:image:alt" content="Marta Fernández García - AI Engineer" />
-  <meta property="og:image:type" content="image/png" />
-
-  <!-- Twitter Card Meta Tags -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:site" content="@martia_es" />
-  <meta name="twitter:creator" content="@martia_es" />
-  <meta name="twitter:title" content="Marta • Inteligencia accionable en IA | IA sin hype" />
-  <meta name="twitter:description"
-    content="Traduzco ruido sobre inteligencia artificial en decisiones estratégicas con datos, preguntas difíciles y narrativa honesta." />
-  <meta name="twitter:image" content="https://martia-es.github.io/assets/marta-headshot-2.png" />
-  <meta name="twitter:image:alt" content="Marta Fernández García - AI Engineer" />
-
-  <!-- Structured Data (JSON-LD) -->
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "Person",
-          "@id": "https://martia-es.github.io/#person",
-          "name": "Marta Fernández García",
-          "alternateName": "Marta Radar IA",
-          "description": "AI Engineer que traduce el ruido en decisiones estratégicas reales",
-          "url": "https://martia-es.github.io/",
-          "image": "https://martia-es.github.io/assets/marta-headshot-2.png",
-          "sameAs": [
-            "https://twitter.com/martia_es",
-            "https://www.linkedin.com/in/martafernandezgarcia-ia/",
-            "https://medium.com/@martia_es",
-            "https://www.youtube.com/@martia_es"
-          ],
-          "jobTitle": "AI Teach Lead Engineer",
-          "worksFor": {
-            "@type": "Organization",
-            "name": "OpenBank"
-          },
-          "knowsAbout": [
-            "Inteligencia Artificial",
-            "Agentes de IA",
-            "Consultoría IA",
-            "Formación en IA",
-            "Data Engineering",
-            "Machine Learning"
-          ]
-        },
-        {
-          "@type": "WebSite",
-          "@id": "https://martia-es.github.io/#website",
-          "url": "https://martia-es.github.io/",
-          "name": "Marta Radar IA",
-          "description": "Consultoría de inteligencia artificial sin hype. Formación personalizada y decisiones estratégicas basadas en datos.",
-          "inLanguage": "es-ES",
-          "isAccessibleForFree": true,
-          "publisher": {
-            "@id": "https://martia-es.github.io/#person"
-          }
-        },
-        {
-          "@type": "ProfessionalService",
-          "@id": "https://martia-es.github.io/#service",
-          "name": "Consultoría y Formación en Inteligencia Artificial",
-          "description": "Formación personalizada en IA para empresas y consultoría estratégica sin hype",
-          "provider": {
-            "@id": "https://martia-es.github.io/#person"
-          },
-          "serviceType": ["Consultoría IA", "Formación en IA", "Desarrollo de Agentes"],
-          "areaServed": "Spain",
-          "hasOfferCatalog": {
-            "@type": "OfferCatalog",
-            "name": "Servicios de IA",
-            "itemListElement": [
-              {
-                "@type": "Offer",
-                "itemOffered": {
-                  "@type": "Service",
-                  "name": "Formación personalizada en IA",
-                  "description": "Planes de formación adaptados a necesidades específicas del negocio"
-                }
-              },
-              {
-                "@type": "Offer",
-                "itemOffered": {
-                  "@type": "Service",
-                  "name": "Consultoría de IA estratégica",
-                  "description": "Asesoramiento para implementar IA sin hype ni falsas promesas"
-                }
-              }
-            ]
-          }
-        }
-      ]
-    }
-    </script>
-
-  <!-- Favicon and App Icons -->
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png" />
-  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
-  <link rel="manifest" href="assets/site.webmanifest" />
-  <meta name="theme-color" content="#0a0a0a" />
-  <meta name="msapplication-TileColor" content="#0a0a0a" />
-
-  <!-- Preconnect and Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Inter+Tight:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap"
-    rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+    content="Explore Marta Fernández’s open-source work in agent observability, API governance, coding agents and graph retrieval.">
+  <link rel="canonical" href="https://martia.es/">
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="portfolio.css">
 </head>
 
 <body>
-  <span class="glow-ring"></span>
-  <span class="cursor-label" aria-hidden="true">human</span>
-  <div id="app">
-    <nav id="mis-herramientas" class="ia-dock" aria-label="Dock de herramientas IA" data-ia-dock>
-      <span class="ia-dock__legend" aria-hidden="true">Mis herramientas IA</span>
-      <ul class="ia-dock__list" data-ia-dock-list></ul>
-      <template id="iaDockTemplate">
-        <li class="ia-dock__item">
-          <a class="ia-dock__link" href="blog/herramienta.html?tool=warp" aria-label="Warp" title="Warp">
-            <img class="ia-dock__icon-img" src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/warp.svg" alt="" />
-            <span class="ia-dock__name">Warp</span>
-          </a>
-        </li>
-        <li class="ia-dock__item">
-          <a class="ia-dock__link" href="blog/herramienta.html?tool=claude" aria-label="Claude" title="Claude">
-            <img class="ia-dock__icon-img" src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/anthropic.svg"
-              alt="" />
-            <span class="ia-dock__name">Claude</span>
-          </a>
-        </li>
-        <li class="ia-dock__item">
-          <a class="ia-dock__link" href="blog/herramienta.html?tool=perplexity" aria-label="Perplexity"
-            title="Perplexity">
-            <img class="ia-dock__icon-img" src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/perplexity.svg"
-              alt="" />
-            <span class="ia-dock__name">Perplexity</span>
-          </a>
-        </li>
-        <li class="ia-dock__item">
-          <a class="ia-dock__link" href="blog/herramienta.html?tool=cursor" aria-label="Cursor" title="Cursor">
-            <img class="ia-dock__icon-img"
-              src="https://registry.npmmirror.com/@lobehub/icons-static-png/latest/files/light/cursor.png" alt="" />
-            <span class="ia-dock__name">Cursor</span>
-          </a>
-        </li>
-        <li class="ia-dock__item">
-          <a class="ia-dock__link" href="blog/herramienta.html?tool=chatgptatlas" aria-label="ChatGPT Atlas"
-            title="ChatGPT Atlas">
-            <img class="ia-dock__icon-img" src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/openai.svg"
-              alt="" />
-            <span class="ia-dock__name">ChatGPT Atlas</span>
-          </a>
-        </li>
-      </template>
-    </nav>
-    <aside class="site-anchor" aria-label="Navegación principal">
-      <span class="site-anchor__mark">M</span>
-      <nav id="desktopNav" class="site-anchor__nav">
-        <a class="nav-link" href="#hero" style="--nav-index: 0">Inicio</a>
-        <a class="nav-link" href="#experiencia" style="--nav-index: 2">Experiencia</a>
-        <a class="nav-link" href="#redes" style="--nav-index: 3">Redes</a>
-        <a class="nav-link nav-link--highlight" href="#ideas" style="--nav-index: 4">
-          Ideas
-          <span class="nav-link__badge nav-link__badge--pulse" aria-hidden="true">NEW</span>
-        </a>
-        <a class="nav-link" href="#contacto" style="--nav-index: 5">Contacto</a>
+  <a href="#projects" class="skip">Skip to projects</a>
+  <header><a class="brand" href="#top">martia<span>.</span>es</a>
+    <nav aria-label="Main navigation"><a href="#projects">Projects</a><a href="#about">Experience</a><a
+        href="#writing">Writing</a></nav>
+  </header>
+  <main id="top">
+    <section class="intro" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">Marta<br>Fernández<span>.</span></h1>
+        <p class="lead">I lead AI agent development. Outside work, I build open-source tools for
+          tracing agent runs, reviewing code changes and finding evidence in documents.</p>
+        <a class="button" href="#projects">Explore my work ↓</a> <a class="hero-link"
+          href="https://github.com/martia-es">GitHub ↗</a>
+      </div>
+      <div class="portrait"><img src="assets/marta-headshot-2.png" alt="Marta Fernández" fetchpriority="high"></div>
+      <nav class="project-index" aria-label="Jump to a project">
+        <a href="#memtrace">MemTrace <span>↘</span></a><a href="#mason">Mason <span>↘</span></a><a href="#weldon">Weldon
+          <span>↘</span></a><a href="#graphrag">GraphRAG Electoral <span>↘</span></a>
       </nav>
-    </aside>
-
-    <header id="siteHeader" class="site-header" aria-label="Encabezado principal">
-      <div id="navShell" class="site-header__shell">
-        <a href="#hero" class="site-header__brand">
-          <span class="site-header__mark">M</span>
-          <span>Marta • Radar IA</span>
-        </a>
-        <button id="menuToggle" type="button" class="site-header__toggle" aria-expanded="false"
-          aria-controls="mobileNav">
-          <span class="sr-only">Abrir menú</span>
-          <span class="site-header__bar"></span>
-          <span class="site-header__bar"></span>
-          <span class="site-header__bar"></span>
-        </button>
-        <nav id="mobileNav" class="mobile-nav" hidden aria-label="Navegación móvil"></nav>
+    </section>
+    <section id="projects" aria-label="Open-source projects">
+      <h2 class="section-title">Selected projects</h2>
+      <article class="feature" id="memtrace">
+        <div class="summary">
+          <p class="label">Observability</p>
+          <h3 class="project-name">MemTrace</h3>
+          <p>Follow an agent run from its first model call to its last tool response. MemTrace captures OpenTelemetry
+            spans and makes them searchable in a local dashboard.</p><a class="source"
+            href="projects/memtrace/index.html">Read the MemTrace case study →</a>
+        </div>
+        <div class="trace-art" role="img"
+          aria-label="Example agent trace with a model call followed by a tool call on the same timeline">
+          <div class="span-chart" aria-hidden="true">
+            <strong>Agent run</strong><i class="run-bar"></i>
+            <span>↳ Model call</span><i class="model-bar"></i>
+            <span>↳ Tool call</span><i class="tool-bar"></i>
+          </div>
+        </div>
+        <details class="case-study">
+          <summary><span>How can I trace a slow agent response?</span><i aria-hidden="true"></i></summary>
+          <ol class="walkthrough">
+            <li><span class="step-number" aria-hidden="true">01</span>
+              <h4>Capture each call</h4>
+              <p>The SDK records each model and tool call as a span. Parent and child spans preserve the order and
+                nesting of the work behind one response.</p>
+            </li>
+            <li><span class="step-number" aria-hidden="true">02</span>
+              <h4>Buffer the trace</h4>
+              <p>The ingestion service checks the API key. A collector masks fixed-format personal data and queues the
+                spans in Kafka. A separate writer can catch up when ClickHouse comes back online.</p>
+            </li>
+            <li><span class="step-number" aria-hidden="true">03</span>
+              <h4>Find the slow step</h4>
+              <p>The dashboard asks the query API to rebuild the run. Open a span to inspect its duration and token
+                usage, then follow its child calls to narrow down the delay.</p>
+            </li>
+          </ol>
+          <p class="design-note"><strong>Under the hood</strong> ClickHouse stores traces, scores and annotations.
+            PostgreSQL holds identities, permissions and dataset versions.</p>
+        </details>
+      </article>
+      <article class="row" id="mason">
+        <div>
+          <p class="label">API governance</p>
+          <h3 class="project-name">Mason</h3>
+          <div class="project-art mason-art"><img src="assets/mason-mascot.png" alt="" loading="lazy">
+            <div class="contract-stack"><small>OpenAPI 3.1</small><strong>Contract draft</strong><span>↓ Compatibility
+                check</span><b>Published version</b></div>
+          </div>
+        </div>
+        <div>
+          <h4>Can a team change an API without breaking its consumers?</h4>
+          <p>Mason imports OpenAPI contracts into a shared catalog. Teams can edit a draft, check compatibility and
+            publish an immutable version that consumers can inspect and test.</p><a class="source"
+            href="projects/mason/index.html">Read the Mason case study →</a>
+        </div>
+        <details class="case-study">
+          <summary><span>How does a team release an API change?</span><i aria-hidden="true"></i></summary>
+          <ol class="walkthrough">
+            <li><span class="step-number" aria-hidden="true">01</span>
+              <h4>Edit a draft</h4>
+              <p>An API owner imports an OpenAPI 3.1 definition and edits the draft. Team permissions determine who can
+                change it.</p>
+            </li>
+            <li><span class="step-number" aria-hidden="true">02</span>
+              <h4>Check compatibility</h4>
+              <p>The owner lints the draft and compares it with a published version. Removing an endpoint, for example,
+                is a change to review before consumers adopt the new contract.</p>
+            </li>
+            <li><span class="step-number" aria-hidden="true">03</span>
+              <h4>Publish a stable version</h4>
+              <p>Publication freezes the contract. Consumers can inspect endpoint documentation and try a request
+                against a configured environment. Older contracts remain available for investigating issues.</p>
+            </li>
+          </ol>
+          <p class="design-note"><strong>Under the hood</strong> The React and TypeScript portal talks to a FastAPI
+            catalog backed by PostgreSQL. Ports and adapters keep catalog rules separate from HTTP and storage. OIDC
+            identifies users.</p>
+        </details>
+      </article>
+      <article class="row" id="weldon">
+        <div>
+          <p class="label">Agent development</p>
+          <h3 class="project-name">Weldon</h3>
+          <div class="project-art weldon-art">
+            <div class="task-sheet"><small>Markdown task</small><strong>Implementation scope</strong><span>Permitted
+                files</span><span>Acceptance criteria</span></div>
+            <div class="gate"><span>Run checks</span><b>↓</b><span>Review diff</span><b>↓</b><strong>Accept</strong>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h4>What counts as a finished change for a coding agent?</h4>
+          <p>This TypeScript agent harness records each task in Markdown. Open questions block approval, the task
+            defines which files the agent can edit, and verification brings the checks and diff back to the human
+            reviewer.</p><a class="source" href="https://github.com/martia-es/weldon">Explore Weldon ↗</a>
+        </div>
+        <details class="case-study">
+          <summary><span>How does a coding agent earn approval?</span><i aria-hidden="true"></i></summary>
+          <ol class="walkthrough">
+            <li><span class="step-number" aria-hidden="true">01</span>
+              <h4>Agree on the task</h4>
+              <p>A Markdown task records permitted files, acceptance criteria and open questions. An unanswered question
+                blocks approval and remains visible when the session resumes.</p>
+            </li>
+            <li><span class="step-number" aria-hidden="true">02</span>
+              <h4>Implement within scope</h4>
+              <p>Once the task enters implementation, the TypeScript harness enforces its file scope. Git commits link
+                changes to the task and session.</p>
+            </li>
+            <li><span class="step-number" aria-hidden="true">03</span>
+              <h4>Review the evidence</h4>
+              <p>Weldon runs the project checks and presents the diff. The reviewer can compare the actual change with
+                the acceptance criteria before marking the task done.</p>
+            </li>
+          </ol>
+          <p class="design-note"><strong>Under the hood</strong> Task rules live in the domain layer. Adapters connect
+            Git, disk and model access through pi-ai. Bilingual evaluations check whether the agent raises relevant
+            doubts, meets the criteria and preserves unrelated behavior.</p>
+        </details>
+      </article>
+      <article class="row" id="graphrag">
+        <div>
+          <p class="label">Knowledge graphs</p>
+          <h3 class="project-name">GraphRAG Electoral</h3>
+          <div class="project-art graph-art">
+            <div class="node topic">Housing</div>
+            <div class="branches">
+              <div><b>Proposal A</b><i>↓</i><span>Source passage</span></div>
+              <div><b>Proposal B</b><i>↓</i><span>Source passage</span></div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h4>Where in a manifesto did a party make that promise?</h4>
+          <p>A retrieval system for comparing Spanish election manifestos. It links each extracted proposal to its
+            source passage and topic, combining vector search with graph traversal in Memgraph.</p><a class="source"
+            href="projects/graphrag-electoral/index.html">Read the GraphRAG Electoral case study →</a>
+        </div>
+        <details class="case-study">
+          <summary><span>How can I check a housing pledge against the original text?</span><i aria-hidden="true"></i>
+          </summary>
+          <ol class="walkthrough">
+            <li><span class="step-number" aria-hidden="true">01</span>
+              <h4>Index the manifesto</h4>
+              <p>Docling and LangChain split the PDF into passages. Memgraph stores local BGE-M3 embeddings alongside
+                links to neighboring passages, so surrounding text remains available.</p>
+            </li>
+            <li><span class="step-number" aria-hidden="true">02</span>
+              <h4>Link a pledge to evidence</h4>
+              <p>Claude extracts commitments into a Pydantic schema. The pipeline checks quotations against their source
+                and links each proposal to its party, topic and passage. Diagnoses and aspirations are stored
+                separately.</p>
+            </li>
+            <li><span class="step-number" aria-hidden="true">03</span>
+              <h4>Read across parties</h4>
+              <p>Choose housing, follow a party’s proposal and inspect the original wording. Follow another party’s
+                proposal under the same topic to compare what each actually promises.</p>
+            </li>
+          </ol>
+          <p class="design-note"><strong>Coverage</strong> The default relationship analysis examines up to 30 candidate
+            pairs per topic. Suggested similarities need human review.</p>
+        </details>
+      </article>
+    </section>
+    <section class="spread" id="about">
+      <h2 class="section-title">Experience</h2>
+      <ol class="timeline">
+        <li><span class="dates">Feb 2026 – present</span>
+          <div>
+            <h3>Unicaja Banco</h3><strong>AI Tech Lead Engineer</strong>
+            <p>I lead development of agents for banking workflows and conversational banking.</p>
+          </div>
+        </li>
+        <li><span class="dates">Sep 2025 – Feb 2026</span>
+          <div>
+            <h3>OpenBank</h3><strong>AI Tech Lead Engineer</strong>
+            <p>I worked on business agents, from integrating them with existing systems to improving how they ran.</p>
+          </div>
+        </li>
+        <li><span class="dates">Jan 2024 – Aug 2025</span>
+          <div>
+            <h3>SIDN Digital Thinking</h3><strong>Data &amp; AI Engineer</strong>
+            <p>I built ETL pipelines and AI agents for multinational clients.</p>
+          </div>
+        </li>
+        <li><span class="dates">Jul 2019 – Aug 2023</span>
+          <div>
+            <h3>Seyte</h3><strong>Software Developer</strong>
+            <p>I developed web and mobile applications for clients in Spain.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+    <section class="spread" id="writing">
+      <div>
+        <p class="label">In Spanish / LinkedIn</p>
+        <h2 class="section-title">Writing &amp; teaching</h2>
       </div>
-    </header>
-
-    <main class="site-main">
-      <section id="hero" class="hero">
-        <!-- ... (Hero content remains unchanged, but I'm being careful with context matching) ... -->
-        <div class="wrapper hero__viewport">
-          <div class="hero__layout">
-            <div class="panel hero__lead" data-animate>
-              <span class="hero__tagline">Aprende IA sin hype</span>
-              <h1 class="hero__title">
-                Ayudándote a distinguir entre el <span>hype</span> y la IA <span>real</span>.
-              </h1>
-              <p class="hero__objective">
-                Soy <strong>Marta Fernández García</strong> y traduzco promesas exageradas en decisiones realistas.
-                Lucho contra el hype para que tu estrategia de IA tenga métricas, límites claros y responsabilidades
-                desde el día uno.
-              </p>
-              <div class="hero__typed">
-                <span class="hero__typed-label">Hoy desmontamos</span>
-                <span class="hero__typed-wrapper">
-                  <span id="typedText" class="hero__typed-text"></span>
-                  <span class="hero__caret" aria-hidden="true"></span>
-                </span>
-              </div>
-              <div class="hero__metrics">
-                <!-- <article class="hero-metric">
-                    <span class="hero-metric__label">X / Twitter</span>
-                    <span class="hero-metric__value">35K+</span>
-                    <p class="hero-metric__note">Profesionales conectados a mi radar diario sin hype.</p>
-                  </article> -->
-                <article class="hero-metric">
-                  <span class="hero-metric__label">LinkedIn</span>
-                  <span class="hero-metric__value">13k</span>
-                  <p class="hero-metric__note">Profesionales que aplican políticas y proyectos sin humo.</p>
-                </article>
-                <article class="hero-metric">
-                  <span class="hero-metric__label">Newsletter</span>
-                  <span class="hero-metric__value">7k</span>
-                  <p class="hero-metric__note">Novedades de políticas y tecnología para profesionales.</p>
-                </article>
-              </div>
-              <div class="hero__actions">
-                <a href="#contacto" class="button button--primary">Habla conmigo</a>
-                <!-- <a href="#reportes" class="button button--ghost">Leer entregas</a> -->
-              </div>
-            </div>
-            <aside class="hero__visual" data-animate data-animate-delay="140">
-              <div class="hero__portrait-scene" data-animate data-animate-delay="220">
-                <div class="hero__orbit hero__orbit--slow">
-                  <span class="hero__particle"></span>
-                  <span class="hero__particle"></span>
-                  <span class="hero__particle"></span>
-                </div>
-                <div class="hero__orbit hero__orbit--fast">
-                  <span class="hero__particle"></span>
-                  <span class="hero__particle"></span>
-                  <span class="hero__particle"></span>
-                </div>
-                <!-- Selection animation overlay -->
-                <span class="hero__select-mouse" aria-hidden="true"></span>
-                <span class="hero__select-label" aria-hidden="true">AI Agent</span>
-                <span class="hero__select-rect" aria-hidden="true"></span>
-                <img src="assets/marta-headshot-2.png" alt="Marta Fernández García segura y sonriente"
-                  class="hero__portrait hero__portrait--rounded" />
-              </div>
-              <article class="panel hero__mission-card">
-                <h2 class="hero__mission-title">Objetivo: cortar el hype</h2>
-                <p class="hero__mission-copy">
-                  Hago divulgación para que la IA sirva a personas, regulación y negocio.
-                </p>
-                <ul class="hero__mission-list">
-                  <li>Dar visibilidad a tecnologías que sirvan a personas, nada de modas pasajeras.</li>
-                  <li>Explicar conceptos y tecnologías de forma accesible y realista.</li>
-                  <li>Crear contenido que sea útil para profesionales.</li>
-                </ul>
-              </article>
-            </aside>
-          </div>
-        </div>
-      </section>
-
-      <section class="shorts-showcase" aria-label="Shorts destacados">
-        <div class="wrapper">
-          <div class="shorts-showcase__panel panel" data-animate data-animate-delay="160">
-            <header class="shorts-showcase__header">
-              <h2 class="shorts-showcase__title">Shorts destacados</h2>
-              <a href="https://www.youtube.com/@martia_es" target="_blank" rel="noopener noreferrer"
-                class="feature-link">
-                Sígueme en YouTube →
-              </a>
-            </header>
-            <div class="video-carousel video-carousel--shorts" data-video-carousel>
-              <div class="video-carousel__viewport" data-video-viewport>
-                <article class="video-slide is-active" data-video-slide
-                  data-video-src="https://www.youtube.com/embed/VM0dLfULTy4?autoplay=1&mute=1&loop=1&playlist=VM0dLfULTy4&controls=1&rel=0&modestbranding=1">
-                  <div class="video-frame video-frame--vertical">
-                    <iframe title="YouTube Short"
-                      src="https://www.youtube.com/embed/VM0dLfULTy4?autoplay=1&mute=1&loop=1&playlist=VM0dLfULTy4&controls=1&rel=0&modestbranding=1"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                      allowfullscreen loading="lazy"></iframe>
-                  </div>
-                </article>
-                <article class="video-slide" data-video-slide
-                  data-video-src="https://www.youtube.com/embed/-Mp_UKgitmw?autoplay=1&mute=1&loop=1&playlist=-Mp_UKgitmw&controls=1&rel=0&modestbranding=1">
-                  <div class="video-frame video-frame--vertical">
-                    <iframe title="YouTube Short"
-                      src="https://www.youtube.com/embed/-Mp_UKgitmw?autoplay=1&mute=1&loop=1&playlist=-Mp_UKgitmw&controls=1&rel=0&modestbranding=1"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                      allowfullscreen loading="lazy"></iframe>
-                  </div>
-                </article>
-              </div>
-              <div class="video-carousel__controls">
-                <button type="button" class="video-carousel__nav video-carousel__nav--prev" data-video-prev
-                  aria-label="Short anterior">
-                  <span aria-hidden="true">←</span>
-                </button>
-                <button type="button" class="video-carousel__nav video-carousel__nav--next" data-video-next
-                  aria-label="Short siguiente">
-                  <span aria-hidden="true">→</span>
-                </button>
-              </div>
-              <div class="video-carousel__dots" data-video-dots role="tablist" aria-label="Seleccionar short"></div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="hero-videos" aria-label="Vídeos destacados" data-highlight>
-        <div class="wrapper">
-          <div class="hero-videos__panel panel" data-animate data-animate-delay="160">
-            <header class="hero-videos__header">
-              <span class="eyebrow">Mira cómo trabajo</span>
-              <h2 class="hero-videos__title">Vídeos recientes</h2>
-              <p class="hero-videos__subtitle">Empieza con mi último breakdown en directo; iré añadiendo más sesiones
-                pronto.</p>
-            </header>
-            <div class="video-carousel" data-video-carousel>
-              <div class="video-carousel__viewport" id="heroVideoCarouselViewport" data-video-viewport>
-                <article class="video-slide is-active" data-video-slide
-                  data-video-src="https://www.youtube.com/embed/QXHmJHkEq0k?start=12&rel=0&modestbranding=1">
-                  <div class="video-frame">
-                    <iframe title="Demo de cómo aterrizo IA sin humo"
-                      src="https://www.youtube.com/embed/QXHmJHkEq0k?start=12&rel=0&modestbranding=1"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                      allowfullscreen loading="lazy"></iframe>
-                  </div>
-                  <footer class="video-slide__caption">
-                    Desmontando hype en directo con casos reales.
-                  </footer>
-                </article>
-                <article class="video-slide" data-video-slide
-                  data-video-src="https://www.youtube.com/embed/udiJEG7CwDY?rel=0&modestbranding=1">
-                  <div class="video-frame">
-                    <iframe title="Guía Completa de ChatGPT: Proyectos"
-                      src="https://www.youtube.com/embed/udiJEG7CwDY?rel=0&modestbranding=1"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                      allowfullscreen loading="lazy"></iframe>
-                  </div>
-                  <footer class="video-slide__caption">
-                    Guía completa de ChatGPT: domina la interfaz y los proyectos.
-                  </footer>
-                </article>
-                <article class="video-slide" data-video-slide
-                  data-video-src="https://www.youtube.com/embed/WfHJ_Zfaqjs?rel=0&modestbranding=1">
-                  <div class="video-frame">
-                    <iframe title="Cómo funciona Agent Builder de LangSmith"
-                      src="https://www.youtube.com/embed/WfHJ_Zfaqjs?rel=0&modestbranding=1"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                      allowfullscreen loading="lazy"></iframe>
-                  </div>
-                  <footer class="video-slide__caption">
-                    Cómo funciona Agent Builder de LangSmith: tutorial práctico.
-                  </footer>
-                </article>
-              </div>
-              <div class="video-carousel__controls">
-                <button type="button" class="video-carousel__nav video-carousel__nav--prev" data-video-prev
-                  aria-label="Vídeo anterior">
-                  <span aria-hidden="true">←</span>
-                </button>
-                <button type="button" class="video-carousel__nav video-carousel__nav--next" data-video-next
-                  aria-label="Vídeo siguiente">
-                  <span aria-hidden="true">→</span>
-                </button>
-              </div>
-              <div class="video-carousel__dots" data-video-dots role="tablist" aria-label="Seleccionar vídeo"></div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="experiencia">
-        <div class="wrapper">
-          <header class="section-header" data-animate>
-            <span class="eyebrow">Trayectoria</span>
-            <h2 class="section-title">Experiencia laboral relevante.</h2>
-            <p class="section-subtitle">Trabajo y lidero proyectos técnicos en grandes empresas</p>
-          </header>
-          <div class="" data-animate data-animate-delay="120">
-            <ol class="timeline">
-              <li class="timeline__item">
-                <div class="timeline__header">
-                  <h3 class="timeline__role">AI Teach Lead Engineer en Unicaja Banco</h3>
-                  <span class="timeline__meta">Febrero 2026 — Actualidad · Remoto</span>
-                </div>
-                <p class="timeline__summary">Desarrollo de agentes de IA para el negocio.</p>
-                <ul class="timeline__bullets">
-                  <li>Liderar iniciativas de proyecto de Banca Conversacional.</li>
-                  <li>Gestión de equipos técnicos.</li>
-                  <li>Comunicación con stakeholders y equipos de ciberseguridad, tecnología, ...</li>
-                </ul>
-              </li>
-              <li class="timeline__item">
-                <div class="timeline__header">
-                  <h3 class="timeline__role">AI Teach Lead Engineer en OpenBank</h3>
-                  <span class="timeline__meta">Septiembre 2025 — Febrero 2026 · Remoto</span>
-                </div>
-                <p class="timeline__summary">Desarrollo de agentes de IA para el negocio.</p>
-                <ul class="timeline__bullets">
-                  <li>Desarrollo de agentes de IA para el negocio.</li>
-                  <li>Integración de agentes de IA en el negocio.</li>
-                  <li>Mantenimiento y optimización de agentes de IA.</li>
-                </ul>
-              </li>
-              <li class="timeline__item">
-                <div class="timeline__header">
-                  <h3 class="timeline__role">Data & AI Engineer en SIDN Digital Thinking</h3>
-                  <span class="timeline__meta">Enero 2024 — Agosto 2025 · Híbrido / Granada</span>
-                </div>
-                <p class="timeline__summary">Desarrollo de soluciones de Data e IA para clientes multinacionales.</p>
-                <ul class="timeline__bullets">
-                  <li>Diseño e implementación de ETLs y Data Pipelines.</li>
-                  <li>Diseño y desarrollo de agentes de IA.</li>
-                  <li>Participación en preventas de soluciones de Data e IA.</li>
-                  <li>Gestión de equipos de Data e IA.</li>
-                </ul>
-              </li>
-              <li class="timeline__item">
-                <div class="timeline__header">
-                  <h3 class="timeline__role">Software Developer en Seyte</h3>
-                  <span class="timeline__meta">Julio 2019 — Agosto 2023 · Remoto / Almería</span>
-                </div>
-                <p class="timeline__summary">Desarrollo de aplicaciones web y móviles para clientes nacionales.</p>
-                <ul class="timeline__bullets">
-                  <li>Desarrollo de aplicaciones web y móviles para clientes nacionales.</li>
-                  <li>Mantenimiento y optimización de aplicaciones web y móviles.</li>
-                  <li>Integración de aplicaciones web y móviles en el negocio.</li>
-                </ul>
-              </li>
-            </ol>
-          </div>
-        </div>
-      </section>
-
-      <section id="redes">
-        <div class="wrapper">
-          <div class="panel" data-animate>
-            <header class="section-header">
-              <span class="eyebrow">Redes</span>
-              <h2 class="section-title">Sígueme y conversemos.</h2>
-              <!-- <p class="section-subtitle">Actualizaciones sin hype y análisis prácticos.</p> -->
-            </header>
-            <div class="contact-actions">
-              <a class="contact-link" href="https://twitter.com/martia_es" target="_blank" rel="noopener noreferrer"
-                aria-label="Perfil en X">
-                <img class="contact-icon" src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/x.svg" alt="" />
-                X / Twitter
-              </a>
-              <a class="contact-link" href="https://www.linkedin.com/in/martafernandezgarcia-ia/" target="_blank"
-                rel="noopener noreferrer" aria-label="Perfil de LinkedIn">
-                <img class="contact-icon" src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/linkedin.svg"
-                  alt="" />
-                LinkedIn
-              </a>
-              <a class="contact-link" href="https://medium.com/@martia_es" target="_blank" rel="noopener noreferrer"
-                aria-label="Perfil de Medium">
-                <img class="contact-icon" src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/medium.svg" alt="" />
-                Medium
-              </a>
-              <a class="contact-link" href="https://www.youtube.com/@martia_es" target="_blank"
-                rel="noopener noreferrer" aria-label="Canal de YouTube">
-                <img class="contact-icon" src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/youtube.svg"
-                  alt="" />
-                YouTube
-              </a>
-            </div>
-
-            <div class="social-reads" data-animate data-animate-delay="140">
-              <h3 class="social-reads__title">reconocimientos en redes</h3>
-              <div class="recognition-grid">
-                <article class="recognition-card">
-                  <header class="recognition-card__header">
-                    <span class="recognition-card__source">LinkedIn</span>
-                    <span class="recognition-card__year">2025</span>
-                  </header>
-                  <h4 class="recognition-card__title">
-                    LinkedIn Top Voice 2024
-                  </h4>
-                  <!-- <p class="recognition-card__summary"></p> -->
-                </article>
-                <article class="recognition-card">
-                  <header class="recognition-card__header">
-                    <span class="recognition-card__source">Favikon</span>
-                    <span class="recognition-card__year">2025</span>
-                  </header>
-                  <h4 class="recognition-card__title">
-                    Top 50 mujeres más influyentes en IT & Tech
-                  </h4>
-                  <!-- <p class="recognition-card__summary">El hilo se compartió como referencia para evaluar pilotos de IA con equipos de operaciones.</p> -->
-                </article>
-                <article class="recognition-card">
-                  <header class="recognition-card__header">
-                    <span class="recognition-card__source">LinkedIn Noticias España</span>
-                    <span class="recognition-card__year">2025</span>
-                  </header>
-                  <h4 class="recognition-card__title">
-                    Voces de Inteligencia Artificial a seguir en 2025
-                  </h4>
-                  <!-- <p class="recognition-card__summary">Medium incluyó este ensayo en su selección semanal de diseño de sistemas asistidos con IA.</p> -->
-                </article>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="ideas">
-        <div class="wrapper">
-          <div class="panel" data-animate>
-            <header class="section-header">
-              <span class="eyebrow">Ideas de contenido</span>
-              <h2 class="section-title">¿Qué te gustaría que trate en LinkedIn o YouTube?</h2>
-              <p class="section-subtitle">Déjame tu idea y me llegará por correo. Puedo mencionarte cuando la publique.
-              </p>
-            </header>
-            <form class="ideas-form" data-ideas-form data-form-endpoint="https://formspree.io/f/mgvrewwz" novalidate>
-              <div class="form-grid">
-                <div class="form-field">
-                  <label for="idea-nombre">Nombre (opcional)</label>
-                  <input id="idea-nombre" name="nombre" type="text" autocomplete="name" class="input" />
-                </div>
-                <div class="form-field">
-                  <label for="idea-email">Email (opcional, para avisarte)</label>
-                  <input id="idea-email" name="email" type="email" autocomplete="email" inputmode="email"
-                    class="input" />
-                </div>
-                <div class="form-field">
-                  <label for="idea-canal">Canal</label>
-                  <select id="idea-canal" name="canal" class="input">
-                    <option value="linkedin" selected>LinkedIn</option>
-                    <option value="youtube">YouTube</option>
-                    <option value="indistinto">Indistinto</option>
-                  </select>
-                </div>
-                <div class="form-field form-field--full">
-                  <label for="idea-texto">Tu idea o pregunta</label>
-                  <textarea id="idea-texto" name="idea" required rows="5" class="textarea"
-                    placeholder="Cuéntame el tema, contexto y por qué es útil."></textarea>
-                  <p class="help-text">Sé específico. Ej: “Políticas de IA en pymes: qué exigir a proveedores”.</p>
-                </div>
-                <div class="form-field form-field--full">
-                  <label class="checkbox">
-                    <input type="checkbox" name="permiso-mencion" value="si" />
-                    <span>Si la uso, puedes mencionarme</span>
-                  </label>
-                </div>
-                <div class="hp-field" aria-hidden="true">
-                  <label>Deja esto vacío</label>
-                  <input type="text" name="website" tabindex="-1" autocomplete="off" />
-                </div>
-              </div>
-              <div class="form-actions">
-                <button type="submit" class="button button--primary" data-submit>
-                  Enviar idea
-                </button>
-                <span class="form-status" role="status" aria-live="polite" data-status></span>
-              </div>
-            </form>
-          </div>
-        </div>
-      </section>
-
-      <section id="contacto">
-        <div class="wrapper">
-          <div class="panel" data-animate>
-            <header class="section-header">
-              <span class="eyebrow">Contacto</span>
-              <h2 class="section-title">Diseñemos la narrativa honesta que tu audiencia necesita.</h2>
-              <p class="section-subtitle">Cuéntame el reto y yo te pongo la solución.</p>
-            </header>
-            <div class="contact-actions">
-              <a href="mailto:martafernandez16garcia@gmail.com" class="contact-link">Habla conmigo</a>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="wrapper">
-        <div class="site-footer__top">
-          <div class="site-footer__col site-footer__col--brand">
-            <div class="site-footer__brand">
-              <span class="site-footer__mark">M</span>
-              <span class="site-footer__brand-text">Marta • Radar IA</span>
-            </div>
-            <p class="site-footer__desc">
-              Inteligencia artificial accionable. Sin hype. Sin humo. Solo estrategia y datos para decisiones reales.
-            </p>
-          </div>
-
-          <div class="site-footer__col">
-            <h4 class="site-footer__heading">Explorar</h4>
-            <nav class="site-footer__nav">
-              <a href="#hero">Inicio</a>
-              <a href="#experiencia">Experiencia</a>
-              <a href="#ideas">Ideas</a>
-            </nav>
-          </div>
-
-          <div class="site-footer__col">
-            <h4 class="site-footer__heading">Legal</h4>
-            <nav class="site-footer__nav">
-              <a href="#">Aviso Legal</a>
-              <a href="#">Privacidad</a>
-              <a href="#">Cookies</a>
-            </nav>
-          </div>
-
-          <div class="site-footer__col">
-            <h4 class="site-footer__heading">Conectar</h4>
-            <nav class="site-footer__social">
-              <a href="https://x.com/martia_es" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)">
-                X / Twitter
-              </a>
-              <a href="https://www.linkedin.com/in/martafernandezgarcia-ia/" target="_blank" rel="noopener noreferrer"
-                aria-label="LinkedIn">
-                LinkedIn
-              </a>
-              <a href="https://www.youtube.com/@martia_es" target="_blank" rel="noopener noreferrer"
-                aria-label="YouTube">
-                YouTube
-              </a>
-              <a href="mailto:martafernandez16garcia@gmail.com" aria-label="Email">
-                Email
-              </a>
-            </nav>
-          </div>
-        </div>
-
-        <div class="site-footer__bottom">
-          <div class="site-footer__copyright">
-            &copy; <span id="current-year"></span> Marta Fernández García.
-          </div>
-          <div class="site-footer__status">
-            <span class="status-dot"></span> System status: Online
-          </div>
-        </div>
+      <div>
+        <p class="writing-intro">I share what I learn while building agents. Two pieces on the tools I use and the
+          questions behind MemTrace.</p>
+        <a class="post" hreflang="es"
+          href="https://es.linkedin.com/posts/martafernandezgarcia-ia_ayer-ya-hablaba-de-esto-y-hoy-vengo-con-activity-7527682259341111296-F4WV"><i
+            class="trace-symbol" aria-hidden="true"></i>What happens to an agent’s traces after a run?
+          <span>↗</span></a>
+        <a class="post" hreflang="es"
+          href="https://es.linkedin.com/posts/martafernandezgarcia-ia_si-utilizas-langchain-langgraph-deep-activity-7464604175360741376-pYmI"><img
+            class="post-icon" src="assets/icons/langchain.svg" alt="">Using LangChain’s official skills to build agents
+          <span>↗</span></a>
+        <a class="source" href="https://www.linkedin.com/in/martafernandezgarcia-ia/">More on my LinkedIn profile ↗</a>
       </div>
-    </footer>
-
-    <div id="commandPalette" class="command-palette" hidden aria-hidden="true" data-command-palette>
-      <div class="command-palette__backdrop" data-command-dismiss></div>
-      <div class="command-palette__dialog" role="dialog" aria-modal="true" aria-labelledby="commandPaletteTitle">
-        <header class="command-palette__header">
-          <p class="command-palette__eyebrow" id="commandPaletteTitle">Ir a sección</p>
-          <p class="command-palette__hint"><code>m</code> abre este menú · Esc cierra</p>
-        </header>
-        <ul class="command-palette__list" data-command-list></ul>
-      </div>
-    </div>
-  </div>
-  <script type="module" src="src/main.js"></script>
+    </section>
+  </main>
+  <footer><a class="brand" href="#top">martia<span>.</span>es</a><a href="#top">Back to top ↑</a></footer>
 </body>
 
 </html>
